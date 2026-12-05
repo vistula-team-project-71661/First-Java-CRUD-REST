@@ -39,7 +39,8 @@ public class MainViewTests {
 	public void shouldInitializeTheGridWithCustomerRepositoryData() {
 		int customerCount = (int) this.repository.count();
 
-		then(mainView.grid.getColumns()).hasSize(3);
+		then(mainView.grid.getColumns()).extracting(column -> column.getKey())
+			.containsExactly("id", "firstName", "lastName", "email");
 		then(getCustomersInGrid()).hasSize(customerCount);
 	}
 
