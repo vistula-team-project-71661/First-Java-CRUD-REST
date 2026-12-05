@@ -7,6 +7,7 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.spring.annotation.SpringComponent;
@@ -35,6 +36,7 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	/* Fields to edit properties in Customer entity */
 	TextField firstName = new TextField("First name");
 	TextField lastName = new TextField("Last name");
+	EmailField email = new EmailField("Email");
 
 	/* Action buttons */
 	Button save = new Button("Save", VaadinIcon.CHECK.create());
@@ -49,7 +51,7 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	public CustomerEditor(CustomerRepository repository) {
 		this.repository = repository;
 
-		add(firstName, lastName, actions);
+		add(firstName, lastName, email, actions);
 
 		// bind using naming convention
 		binder.bindInstanceFields(this);
@@ -75,6 +77,9 @@ public class CustomerEditor extends VerticalLayout implements KeyNotifier {
 	}
 
 	void save() {
+		if (!binder.validate().isOk()) {
+			return;
+		}
 		repository.save(customer);
 		changeHandler.onChange();
 	}
